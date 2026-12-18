@@ -1,0 +1,93 @@
+<view class="page index fade-in">
+  <view class="page-bg">
+    <image class="page-bg-img" src="/images/bg-sweets.png" mode="aspectFill" />
+  </view>
+
+  <image class="deco deco-stickers" src="/images/desserts-stickers.png" mode="widthFix" />
+
+  <view class="page-content">
+    <view class="hero">
+      <view class="hero-brand">吃过的馆子</view>
+      <view class="hero-sub">粉嫩私房美食打卡手账</view>
+    </view>
+
+    <view class="tabs">
+      <view
+        class="tab {{tab === 'eaten' ? 'on' : ''}}"
+        data-tab="eaten"
+        bindtap="onTabChange"
+      >已吃 {{tab === 'eaten' ? total : ''}}</view>
+      <view
+        class="tab {{tab === 'want' ? 'on' : ''}}"
+        data-tab="want"
+        bindtap="onTabChange"
+      >想吃 {{tab === 'want' ? total : ''}}</view>
+    </view>
+
+    <view class="filters">
+      <picker mode="selector" range="{{sortOptions}}" range-key="label" bindchange="onSortChange">
+        <view class="filter-chip">排序 · {{sortLabel}}</view>
+      </picker>
+      <picker mode="selector" range="{{groupOptions}}" range-key="label" bindchange="onGroupChange">
+        <view class="filter-chip">分组 · {{groupLabel}}</view>
+      </picker>
+    </view>
+
+    <block wx:if="{{loading}}">
+      <view class="empty">加载中…</view>
+    </block>
+
+    <block wx:elif="{{total === 0}}">
+      <view class="empty">
+        <view class="empty-cake">🍰</view>
+        <view class="empty-title">{{tab === 'want' ? '还没有想吃的馆子' : '还没有吃过的记录'}}</view>
+        <view class="empty-desc">点右下角小圆钮，记下一家甜甜的店吧</view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <block wx:for="{{groups}}" wx:key="key">
+        <view class="group" wx:if="{{groupKey !== 'none'}}">
+          <view class="group-title">{{item.title}}</view>
+          <view class="group-count">{{item.items.length}}</view>
+        </view>
+        <view
+          class="record"
+          wx:for="{{item.items}}"
+          wx:for-item="rec"
+          wx:key="_id"
+          data-id="{{rec._id}}"
+          bindtap="goDetail"
+        >
+          <view class="record-main">
+            <view class="record-top">
+              <text class="record-name">{{rec.name}}</text>
+              <text class="tag">{{rec.type}}</text>
+            </view>
+            <view class="stars" wx:if="{{tab === 'eaten'}}">
+              <text wx:for="{{rec.stars}}" wx:for-item="on" wx:key="*this" class="star {{on ? 'on' : ''}}">★</text>
+            </view>
+            <view class="record-dishes" wx:if="{{rec.dishText}}">{{rec.dishText}}</view>
+            <view class="record-meta">
+              <text>{{rec.dateText}}</text>
+              <text wx:if="{{rec.address}}" class="addr">{{rec.address}}</text>
+            </view>
+          </view>
+          <image
+            wx:if="{{rec.photos[0]}}"
+            class="record-thumb"
+            src="{{rec.photos[0]}}"
+            mode="aspectFill"
+          />
+        </view>
+      </block>
+    </block>
+
+    <!-- 给列表底部留空，避免被 FAB / Tab 挡住 -->
+    <view class="list-spacer"></view>
+  </view>
+
+  <view class="fab" bindtap="goAdd" hover-class="fab-hover">
+    <text class="fab-plus">＋</text>
+  </view>
+</view>

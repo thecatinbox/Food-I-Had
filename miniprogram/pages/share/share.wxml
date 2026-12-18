@@ -1,0 +1,71 @@
+<view class="page share fade-in">
+  <view class="page-bg">
+    <image class="page-bg-img" src="/images/bg-sweets.png" mode="aspectFill" />
+  </view>
+  <image class="deco-corner" src="/images/desserts-stickers.png" mode="widthFix" />
+
+  <view class="page-content">
+    <view class="hero">
+      <view class="hero-brand">朋友的馆子</view>
+      <view class="hero-sub">输入记录码，看看 TA 去过哪</view>
+    </view>
+
+    <view class="search-box">
+      <input
+        class="code-input"
+        placeholder="输入 6 位记录码"
+        placeholder-class="ph"
+        value="{{code}}"
+        maxlength="8"
+        bindinput="onCodeInput"
+        confirm-type="search"
+        bindconfirm="onSearch"
+      />
+      <button class="btn-primary search-btn" bindtap="onSearch" loading="{{loading}}">查看</button>
+    </view>
+
+    <view wx:if="{{errorMsg}}" class="empty">
+      <view class="empty-title">找不到记录</view>
+      <view class="empty-desc">{{errorMsg}}</view>
+    </view>
+
+    <block wx:elif="{{user}}">
+      <view class="friend-bar">
+        <text class="friend-name">{{user.nickName || '吃货'}}</text>
+        <text class="friend-code">记录码 {{user.shareCode || code}}</text>
+      </view>
+
+      <view class="tabs">
+        <view class="tab {{tab === 'eaten' ? 'on' : ''}}" data-tab="eaten" bindtap="onTabChange">已吃</view>
+        <view class="tab {{tab === 'want' ? 'on' : ''}}" data-tab="want" bindtap="onTabChange">想吃</view>
+      </view>
+
+      <view wx:if="{{displayList.length === 0}}" class="empty">
+        <view class="empty-desc">这边还是空的</view>
+      </view>
+
+      <view
+        class="record"
+        wx:for="{{displayList}}"
+        wx:key="_id"
+      >
+        <view class="record-main" data-id="{{item._id}}" bindtap="goDetail">
+          <view class="record-top">
+            <text class="record-name">{{item.name}}</text>
+            <text class="tag">{{item.type}}</text>
+          </view>
+          <view class="stars" wx:if="{{tab === 'eaten'}}">
+            <text wx:for="{{item.stars}}" wx:for-item="on" wx:key="*this" class="star {{on ? 'on' : ''}}">★</text>
+          </view>
+          <view class="record-dishes" wx:if="{{item.dishText}}">{{item.dishText}}</view>
+          <view class="record-meta">{{item.dateText}}</view>
+        </view>
+        <view class="fav-btn" data-id="{{item._id}}" catchtap="onFav">收藏</view>
+      </view>
+    </block>
+
+    <view wx:elif="{{searched && !loading}}" class="empty">
+      <view class="empty-desc">输入记录码开始探索</view>
+    </view>
+  </view>
+</view>

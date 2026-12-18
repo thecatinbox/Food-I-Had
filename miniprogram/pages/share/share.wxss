@@ -1,0 +1,159 @@
+.share {
+  padding-bottom: calc(48rpx + env(safe-area-inset-bottom));
+}
+
+.deco-corner {
+  position: absolute;
+  right: -40rpx;
+  top: 0;
+  width: 240rpx;
+  opacity: 0.55;
+  z-index: 0;
+  pointer-events: none;
+  animation: floaty-slow 5.5s ease-in-out infinite;
+}
+
+.hero {
+  padding: 12rpx 0 28rpx;
+}
+
+.hero-brand {
+  font-size: 52rpx;
+  font-weight: 800;
+  color: var(--color-brand-deep);
+}
+
+.hero-sub {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: var(--color-muted);
+}
+
+.search-box {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 28rpx;
+  align-items: center;
+}
+
+.code-input {
+  flex: 1;
+  height: 88rpx;
+  min-height: 88rpx;
+  line-height: 88rpx;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2rpx solid var(--color-line);
+  border-radius: 999rpx;
+  padding: 0 28rpx;
+  font-size: 30rpx;
+  letter-spacing: 4rpx;
+  font-weight: 700;
+  color: var(--color-brand-deep);
+  box-sizing: border-box;
+}
+
+.search-btn {
+  padding: 0 36rpx;
+  line-height: 88rpx;
+  height: 88rpx;
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
+
+.friend-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.friend-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--color-brand-deep);
+}
+
+.friend-code {
+  font-size: 22rpx;
+  color: var(--color-muted);
+  letter-spacing: 2rpx;
+}
+
+.tabs {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 999rpx;
+  padding: 6rpx;
+  border: 2rpx solid var(--color-line);
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 12rpx;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  color: var(--color-sage);
+}
+
+.tab.on {
+  background: linear-gradient(135deg, #ff8fb3, #e85a8c);
+  color: #fff;
+  font-weight: 650;
+}
+
+.record {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: var(--radius-lg);
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: var(--shadow);
+  border: 2rpx solid rgba(255, 200, 220, 0.65);
+}
+
+.record-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.record-top {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.record-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-brand-deep);
+}
+
+.record-dishes {
+  font-size: 24rpx;
+  color: var(--color-sage);
+  margin: 6rpx 0;
+}
+
+.record-meta {
+  font-size: 22rpx;
+  color: var(--color-muted);
+}
+
+.fav-btn {
+  flex-shrink: 0;
+  font-size: 24rpx;
+  color: var(--color-accent);
+  border: 2rpx solid #f7c2d4;
+  border-radius: 999rpx;
+  padding: 12rpx 22rpx;
+  background: rgba(255, 255, 255, 0.9);
+}

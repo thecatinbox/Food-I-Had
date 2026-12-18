@@ -1,0 +1,89 @@
+<view class="page detail fade-in" wx:if="{{record}}">
+  <view class="page-bg">
+    <image class="page-bg-img" src="/images/bg-sweets.png" mode="aspectFill" />
+  </view>
+
+  <swiper
+    wx:if="{{record.photos.length}}"
+    class="gallery"
+    indicator-dots
+    indicator-active-color="#FF6B9D"
+    circular
+  >
+    <swiper-item wx:for="{{record.photos}}" wx:key="*this">
+      <image
+        class="gallery-img"
+        src="{{item}}"
+        mode="aspectFill"
+        data-url="{{item}}"
+        bindtap="onPreview"
+      />
+    </swiper-item>
+  </swiper>
+  <view wx:else class="gallery placeholder">
+    <text>🍰 暂无照片</text>
+  </view>
+
+  <view class="panel">
+    <view class="title-row">
+      <view class="name">{{record.name}}</view>
+      <view class="tag {{record.status === 'want' ? 'want' : 'eaten'}}">{{statusLabel}}</view>
+    </view>
+
+    <view class="meta-row">
+      <text class="tag">{{record.type}}</text>
+      <view class="stars" wx:if="{{record.status === 'eaten'}}">
+        <text wx:for="{{stars}}" wx:for-item="on" wx:key="*this" class="star {{on ? 'on' : ''}}">★</text>
+      </view>
+    </view>
+
+    <view class="block" wx:if="{{dishText}}">
+      <view class="block-label">吃过的菜</view>
+      <view class="block-body">{{dishText}}</view>
+    </view>
+
+    <view class="block" wx:if="{{record.note}}">
+      <view class="block-label">备注</view>
+      <view class="block-body">{{record.note}}</view>
+    </view>
+
+    <view class="block">
+      <view class="block-label">位置</view>
+      <view class="block-body" wx:if="{{record.poiName || record.address}}">
+        <view wx:if="{{record.poiName}}">{{record.poiName}}</view>
+        <view class="muted" wx:if="{{record.address}}">{{record.address}}</view>
+      </view>
+      <view class="block-body muted" wx:elif="{{record.latitude}}">
+        {{record.latitude}}, {{record.longitude}}
+      </view>
+      <view class="block-body muted" wx:else>未记录位置</view>
+    </view>
+
+    <view class="date muted">记录于 {{dateText}}</view>
+  </view>
+
+  <view class="actions safe-bottom">
+    <button
+      class="btn-primary"
+      bindtap="onNavigate"
+      disabled="{{!record.latitude}}"
+    >导航前往</button>
+
+    <button
+      wx:if="{{isOwner && record.status === 'want'}}"
+      class="btn-accent"
+      bindtap="onLightUp"
+    >点亮为已吃</button>
+
+    <button
+      wx:if="{{!isOwner || fromShare}}"
+      class="btn-ghost"
+      bindtap="onToggleFav"
+    >{{favorited ? '取消收藏' : '收藏这家店'}}</button>
+
+    <view class="owner-actions" wx:if="{{isOwner}}">
+      <button class="btn-ghost" bindtap="onEdit">编辑</button>
+      <button class="btn-ghost danger" bindtap="onDelete">删除</button>
+    </view>
+  </view>
+</view>

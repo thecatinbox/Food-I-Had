@@ -1,0 +1,137 @@
+<view class="add-page">
+  <view class="page-bg">
+    <image class="page-bg-img" src="/images/bg-sweets.png" mode="aspectFill" />
+  </view>
+  <image class="deco-corner" src="/images/desserts-stickers.png" mode="widthFix" />
+
+  <!-- 仅中间区域滚动；底部保存栏不参与滚动 -->
+  <scroll-view
+    class="add-scroll"
+    scroll-y
+    enhanced
+    show-scrollbar="{{false}}"
+  >
+    <view class="add-body">
+      <view class="status-switch">
+        <view
+          class="ss-item {{status === 'eaten' ? 'on' : ''}}"
+          data-status="eaten"
+          bindtap="onStatusSwitch"
+        >已经吃了</view>
+        <view
+          class="ss-item {{status === 'want' ? 'on' : ''}}"
+          data-status="want"
+          bindtap="onStatusSwitch"
+        >想去吃</view>
+      </view>
+
+      <view class="field">
+        <view class="label">餐馆名称</view>
+        <input
+          class="input"
+          placeholder="例如：老边饺子馆"
+          placeholder-class="ph"
+          value="{{name}}"
+          maxlength="40"
+          bindinput="onNameInput"
+        />
+      </view>
+
+      <view class="field">
+        <view class="label">餐馆类型</view>
+        <picker mode="selector" range="{{types}}" value="{{typeIndex}}" bindchange="onTypeChange">
+          <view class="picker-val">{{type}} ›</view>
+        </picker>
+      </view>
+
+      <view class="field" wx:if="{{status === 'eaten'}}">
+        <view class="label">吃了的菜品</view>
+        <input
+          class="input"
+          placeholder="用顿号或逗号分隔，如：锅包肉、酸菜鱼"
+          placeholder-class="ph"
+          value="{{dishesText}}"
+          bindinput="onDishesInput"
+        />
+      </view>
+
+      <view class="field" wx:if="{{status === 'eaten'}}">
+        <view class="label">餐厅打分</view>
+        <view class="score-row">
+          <view
+            wx:for="{{stars}}"
+            wx:key="*this"
+            class="score-star {{item <= score ? 'on' : ''}}"
+            data-score="{{item}}"
+            bindtap="onScoreTap"
+          >★</view>
+          <text class="score-num">{{score}} 分</text>
+        </view>
+      </view>
+
+      <view class="field">
+        <view class="label-row">
+          <view class="label">位置</view>
+          <view class="loc-actions">
+            <text class="link" bindtap="autoLocate">刷新定位</text>
+            <text class="link" bindtap="onChoosePlace">关联真实餐馆</text>
+          </view>
+        </view>
+        <view class="loc-box">
+          <view wx:if="{{locating}}" class="loc-text muted">正在获取经纬度…</view>
+          <block wx:elif="{{latitude}}">
+            <view class="loc-text" wx:if="{{poiName}}">{{poiName}}</view>
+            <view class="loc-text muted" wx:if="{{address}}">{{address}}</view>
+            <view class="loc-coords">{{latitude}}, {{longitude}}</view>
+          </block>
+          <view wx:else class="loc-text muted">尚未获取到位置，可手动关联真实餐馆</view>
+        </view>
+      </view>
+
+      <view class="field">
+        <view class="label">照片 {{photos.length}}/9</view>
+        <view class="photos">
+          <view
+            class="photo-cell"
+            wx:for="{{photos}}"
+            wx:key="*this"
+            data-url="{{item}}"
+            bindtap="onPreviewPhoto"
+          >
+            <view class="photo-box">
+              <image src="{{item}}" mode="aspectFill" class="photo-img" />
+              <view class="photo-del" data-index="{{index}}" catchtap="onRemovePhoto">×</view>
+            </view>
+          </view>
+          <view
+            class="photo-cell"
+            bindtap="onChoosePhoto"
+            wx:if="{{photos.length < 9}}"
+          >
+            <view class="photo-box photo-add">
+              <text class="photo-add-icon">＋</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="field field-last">
+        <view class="label">备注</view>
+        <textarea
+          class="textarea"
+          placeholder="口味、排队、推荐人…"
+          placeholder-class="ph-area"
+          value="{{note}}"
+          maxlength="200"
+          bindinput="onNoteInput"
+          auto-height
+        />
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 钉在屏幕底部：在 scroll-view 外，始终可见 -->
+  <view class="save-bar">
+    <button class="btn-primary save-btn" bindtap="onSave" loading="{{saving}}">保存</button>
+  </view>
+</view>

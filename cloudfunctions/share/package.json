@@ -1,0 +1,9 @@
+{
+  "name": "share",
+  "version": "1.0.0",
+  "description": "通过记录码查询好友餐馆记录",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

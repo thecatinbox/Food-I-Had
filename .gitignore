@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+miniprogram_npm/
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+*.log
+
+# WeChat private local config may contain machine-specific paths
+# project.private.config.json
+
+# Env / secrets
+.env
+.env.*
